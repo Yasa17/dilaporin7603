@@ -1,0 +1,30 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration {
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        //
+        Schema::table('sppd', function (Blueprint $table) {
+            $table->string('tujuan_kecamatan')->after('kegiatan_id');
+            $table->string('tujuan_desa')->after('tujuan_kecamatan');
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        //
+        Schema::table('sppd', function (Blueprint $table) {
+            $table->dropColumn(['tujuan_kecamatan', 'tujuan_desa']);
+        });
+    }
+};
